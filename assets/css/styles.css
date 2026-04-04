@@ -1,19 +1,18 @@
 /*
- * File: assets/css/styles.css
- * Description: Custom styles for WayMark Tailwind landing page including background,
- * reveal animations, glow effects, bento card polish, and phone mockup components.
- * Version: 1.0.0
+ * WayMark.orbit - Brutalist Retro-Futuristic Design System
+ * A bold departure from generic gradients
  */
 
 :root {
-  --wm_bg: #000000;
-  --wm_text_muted: #8b8b8b;
-  --wm_border: #1f1f1f;
-  --wm_border_strong: rgba(59, 130, 246, 0.35);
-  --wm_accent_blue: #3b82f6;
-  --wm_glow_blue: rgba(59, 130, 246, 0.18);
-  --wm_shadow_soft: 0 20px 50px rgba(0, 0, 0, 0.35);
-  --wm_transition: 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  --ice-blue: #e8f4f8;
+  --powder-blue: #d4e8f0;
+  --deep-blue: #0a2540;
+  --electric-blue: #2e7dd1;
+  --bright-blue: #4a9eff;
+  --cyan: #5bc0de;
+  --steel-blue: #7ba7bc;
+  --shadow-hard: 8px 8px 0 rgba(10, 37, 64, 0.15);
+  --shadow-brutal: 12px 12px 0 rgba(10, 37, 64, 0.2);
 }
 
 *,
@@ -27,266 +26,466 @@ html {
 }
 
 .waymark-body {
-  background:
-    radial-gradient(circle at top center, rgba(59, 130, 246, 0.14) 0%, rgba(0, 0, 0, 0) 36%),
-    linear-gradient(180deg, #020202 0%, #000000 100%);
+  background: 
+    repeating-linear-gradient(
+      90deg,
+      transparent,
+      transparent 2px,
+      rgba(10, 37, 64, 0.015) 2px,
+      rgba(10, 37, 64, 0.015) 4px
+    ),
+    repeating-linear-gradient(
+      0deg,
+      transparent,
+      transparent 2px,
+      rgba(10, 37, 64, 0.015) 2px,
+      rgba(10, 37, 64, 0.015) 4px
+    ),
+    linear-gradient(135deg, var(--ice-blue) 0%, var(--powder-blue) 50%, #c8e3f0 100%);
+  color: var(--deep-blue);
   text-rendering: optimizeLegibility;
   -webkit-font-smoothing: antialiased;
+  position: relative;
 }
 
-.glow {
+/* Noise texture overlay */
+.noise-overlay {
   position: fixed;
-  top: -160px;
-  left: 50%;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
   z-index: -1;
-  width: min(90vw, 920px);
-  height: 520px;
-  transform: translateX(-50%);
-  background: radial-gradient(
-    circle,
-    rgba(59, 130, 246, 0.16) 0%,
-    rgba(59, 130, 246, 0.04) 35%,
-    rgba(0, 0, 0, 0) 72%
-  );
-  filter: blur(10px);
+  opacity: 0.03;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 400 400' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='3.5' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E");
   pointer-events: none;
 }
 
+/* Geometric grid overlay */
+.grid-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  z-index: -1;
+  background-image: 
+    linear-gradient(var(--deep-blue) 1px, transparent 1px),
+    linear-gradient(90deg, var(--deep-blue) 1px, transparent 1px);
+  background-size: 80px 80px;
+  opacity: 0.02;
+  pointer-events: none;
+}
+
+/* Reveal animations with stagger */
 .reveal {
   opacity: 0;
-  transform: translateY(20px);
+  transform: translateY(30px) rotate(-1deg);
   transition:
-    opacity 0.8s cubic-bezier(0.23, 1, 0.32, 1),
-    transform 0.8s cubic-bezier(0.23, 1, 0.32, 1);
+    opacity 0.7s cubic-bezier(0.16, 1, 0.3, 1),
+    transform 0.7s cubic-bezier(0.16, 1, 0.3, 1);
 }
 
 .reveal.active {
   opacity: 1;
-  transform: translateY(0);
+  transform: translateY(0) rotate(0deg);
 }
 
-.bento-card {
-  position: relative;
-  overflow: hidden;
-  min-width: 0;
-  border: 1px solid var(--wm_border);
-  border-radius: 18px;
-  padding: 22px;
-  background: linear-gradient(
-    180deg,
-    rgba(255, 255, 255, 0.025) 0%,
-    rgba(255, 255, 255, 0.015) 100%
-  );
-  box-shadow: var(--wm_shadow_soft);
-  transition:
-    transform var(--wm_transition),
-    border-color var(--wm_transition),
-    box-shadow var(--wm_transition),
-    background var(--wm_transition);
-}
-
-.bento-card::before {
-  content: "";
-  position: absolute;
-  inset: 0;
-  background: linear-gradient(
-    135deg,
-    rgba(59, 130, 246, 0.06),
-    transparent 42%,
-    transparent 100%
-  );
-  opacity: 0;
-  transition: opacity var(--wm_transition);
-  pointer-events: none;
-}
-
-.bento-card:hover {
-  transform: translateY(-4px);
-  border-color: rgba(59, 130, 246, 0.26);
-  box-shadow:
-    0 0 0 1px rgba(59, 130, 246, 0.06),
-    0 24px 60px rgba(0, 0, 0, 0.42),
-    0 0 34px var(--wm_glow_blue);
-  background: linear-gradient(
-    180deg,
-    rgba(255, 255, 255, 0.035) 0%,
-    rgba(255, 255, 255, 0.02) 100%
-  );
-}
-
-.bento-card:hover::before {
-  opacity: 1;
-}
-
-.icon-box {
+/* Badge with brutalist style */
+.badge-brutalist {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  width: 46px;
-  height: 46px;
-  margin-bottom: 18px;
-  border: 1px solid rgba(59, 130, 246, 0.16);
-  border-radius: 12px;
-  color: var(--wm_accent_blue);
-  background: linear-gradient(
-    135deg,
-    rgba(59, 130, 246, 0.18),
-    rgba(255, 255, 255, 0.02)
-  );
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.05);
+  padding: 0.5rem 1rem;
+  background: var(--deep-blue);
+  color: var(--ice-blue);
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.65rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.15em;
+  border: 3px solid var(--deep-blue);
+  box-shadow: 4px 4px 0 var(--electric-blue);
+  transform: rotate(-1deg);
+  transition: all 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
 }
 
-.minimal-phone {
-  position: relative;
-  width: min(100%, 210px);
-  aspect-ratio: 1 / 2;
-  overflow: hidden;
-  border: 1px solid rgba(255, 255, 255, 0.08);
-  border-radius: 28px;
-  background: linear-gradient(180deg, rgba(10, 10, 10, 1) 0%, rgba(4, 4, 4, 1) 100%);
-  box-shadow: 0 26px 50px rgba(0, 0, 0, 0.45);
-  transform: rotate(0deg);
-  transition: transform 0.45s ease, border-color 0.45s ease;
+.badge-brutalist:hover {
+  transform: rotate(1deg) translateY(-2px);
+  box-shadow: 6px 6px 0 var(--electric-blue);
 }
 
-.minimal-phone::before {
-  content: "";
-  position: absolute;
-  top: 10px;
-  left: 50%;
-  z-index: 2;
-  width: 34%;
-  height: 18px;
-  transform: translateX(-50%);
-  border-radius: 999px;
-  background: rgba(255, 255, 255, 0.06);
+/* Hero title with mixed styling */
+.hero-title {
+  color: var(--deep-blue);
+  text-shadow: 
+    2px 2px 0 rgba(46, 125, 209, 0.2),
+    4px 4px 0 rgba(46, 125, 209, 0.1);
 }
 
-.minimal-phone::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  background: linear-gradient(
-    135deg,
-    rgba(59, 130, 246, 0.12) 0%,
-    rgba(59, 130, 246, 0) 60%
-  );
-  pointer-events: none;
-}
-
-.bento-card:hover .minimal-phone {
-  transform: translateY(-2px) rotate(0deg);
-  border-color: rgba(59, 130, 246, 0.28);
-}
-
-.phone-screen {
-  position: absolute;
-  inset: 28px 12px 12px;
-  display: flex;
-  flex-direction: column;
-  gap: 12px;
-  border: 1px solid rgba(255, 255, 255, 0.04);
-  border-radius: 20px;
-  padding: 18px 14px;
-  background: linear-gradient(
-    180deg,
-    rgba(255, 255, 255, 0.02) 0%,
-    rgba(255, 255, 255, 0.01) 100%
-  );
-}
-
-.phone-line {
-  border-radius: 999px;
-  background: rgba(255, 255, 255, 0.07);
-}
-
-.phone-line-sm {
-  width: 38%;
-  height: 10px;
-  background: linear-gradient(
-    90deg,
-    rgba(59, 130, 246, 0.5),
-    rgba(59, 130, 246, 0.15)
-  );
-}
-
-.phone-card {
-  display: flex;
-  min-height: 68px;
-  flex-direction: column;
-  justify-content: center;
-  gap: 10px;
-  border: 1px solid rgba(255, 255, 255, 0.04);
-  border-radius: 16px;
-  padding: 14px;
-  background: rgba(255, 255, 255, 0.03);
-}
-
-.phone-bar {
-  height: 8px;
-  border-radius: 999px;
-  background: rgba(255, 255, 255, 0.08);
-}
-
-.phone-bar-wide {
-  width: 100%;
-}
-
-.phone-bar-mid {
-  width: 76%;
-}
-
-.phone-bar-blue {
-  width: 52%;
-  background: linear-gradient(
-    90deg,
-    rgba(59, 130, 246, 0.7),
-    rgba(59, 130, 246, 0.2)
-  );
-}
-
-.social-link {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  width: 40px;
-  height: 40px;
-  border: 1px solid var(--wm_border);
-  border-radius: 12px;
-  color: var(--wm_text_muted);
-  background: rgba(255, 255, 255, 0.02);
-  transition:
-    transform var(--wm_transition),
-    color var(--wm_transition),
-    border-color var(--wm_transition),
-    background var(--wm_transition);
-}
-
-.social-link:hover {
-  transform: translateY(-2px);
-  color: var(--wm_accent_blue);
-  border-color: rgba(59, 130, 246, 0.24);
-  background: rgba(59, 130, 246, 0.06);
+.hero-accent {
+  display: inline-block;
+  background: var(--electric-blue);
+  color: var(--ice-blue);
+  padding: 0.1em 0.3em;
+  transform: rotate(-1deg);
+  box-shadow: 6px 6px 0 rgba(10, 37, 64, 0.2);
 }
 
 @media (min-width: 640px) {
-  .bento-card {
-    padding: 26px;
+  .hero-title {
+    text-shadow: 
+      3px 3px 0 rgba(46, 125, 209, 0.2),
+      6px 6px 0 rgba(46, 125, 209, 0.1);
   }
-
-  .social-link {
-    width: 42px;
-    height: 42px;
+  
+  .hero-accent {
+    box-shadow: var(--shadow-brutal);
   }
 }
 
-@media (min-width: 1280px) {
-  .minimal-phone {
-    width: min(100%, 240px);
-    transform: rotate(4deg);
+/* Button styles */
+.btn-primary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  height: 3rem;
+  width: 100%;
+  padding: 0 1.5rem;
+  background: var(--deep-blue);
+  color: var(--ice-blue);
+  font-weight: 700;
+  font-size: 0.85rem;
+  border: 3px solid var(--deep-blue);
+  box-shadow: 5px 5px 0 rgba(10, 37, 64, 0.15);
+  transition: all 0.25s cubic-bezier(0.34, 1.56, 0.64, 1);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.btn-primary:hover {
+  transform: translate(-2px, -2px);
+  box-shadow: 8px 8px 0 rgba(10, 37, 64, 0.2);
+  background: var(--electric-blue);
+  border-color: var(--electric-blue);
+}
+
+.btn-secondary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  height: 3rem;
+  width: 100%;
+  padding: 0 1.5rem;
+  background: transparent;
+  color: var(--deep-blue);
+  font-weight: 700;
+  font-size: 0.85rem;
+  border: 3px solid var(--deep-blue);
+  box-shadow: 5px 5px 0 rgba(10, 37, 64, 0.15);
+  transition: all 0.25s cubic-bezier(0.34, 1.56, 0.64, 1);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.btn-secondary:hover {
+  transform: translate(-2px, -2px);
+  box-shadow: 8px 8px 0 rgba(10, 37, 64, 0.2);
+  background: var(--cyan);
+  border-color: var(--cyan);
+  color: var(--ice-blue);
+}
+
+/* Feature cards with brutalist aesthetic */
+.feature-card-hero {
+  padding: 1.5rem 1.25rem;
+  background: white;
+  border: 4px solid var(--deep-blue);
+  box-shadow: 8px 8px 0 rgba(10, 37, 64, 0.2);
+  position: relative;
+  overflow: hidden;
+}
+
+.feature-card-hero::before {
+  content: '';
+  position: absolute;
+  top: -50%;
+  right: -10%;
+  width: 400px;
+  height: 400px;
+  background: radial-gradient(circle, var(--bright-blue) 0%, transparent 70%);
+  opacity: 0.08;
+  pointer-events: none;
+}
+
+.feature-card {
+  padding: 2rem 1.75rem;
+  background: white;
+  border: 4px solid var(--deep-blue);
+  box-shadow: var(--shadow-hard);
+  transition: all 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+  position: relative;
+}
+
+.feature-card:hover {
+  transform: translate(-3px, -3px);
+  box-shadow: 11px 11px 0 rgba(10, 37, 64, 0.25);
+}
+
+.feature-card::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  height: 4px;
+  background: linear-gradient(90deg, var(--electric-blue) 0%, var(--bright-blue) 100%);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.feature-card:hover::after {
+  transform: scaleX(1);
+}
+
+.feature-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 3.5rem;
+  height: 3.5rem;
+  margin-bottom: 1.25rem;
+  background: var(--deep-blue);
+  color: var(--ice-blue);
+  border: 3px solid var(--deep-blue);
+  transform: rotate(45deg);
+  transition: all 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.feature-icon i {
+  transform: rotate(-45deg);
+}
+
+.feature-card:hover .feature-icon {
+  transform: rotate(225deg);
+  background: var(--electric-blue);
+  border-color: var(--electric-blue);
+}
+
+/* Phone mockup - brutalist style */
+.phone-mockup {
+  position: relative;
+  width: 100%;
+  max-width: 180px;
+  aspect-ratio: 1 / 2.1;
+  background: var(--deep-blue);
+  border: 4px solid var(--deep-blue);
+  box-shadow: 
+    6px 6px 0 rgba(46, 125, 209, 0.4),
+    12px 12px 0 rgba(46, 125, 209, 0.2);
+  transform: rotate(-2deg);
+  transition: all 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+  margin: 0 auto;
+}
+
+.feature-card-hero:hover .phone-mockup {
+  transform: rotate(1deg) translateY(-5px);
+  box-shadow: 
+    8px 8px 0 rgba(46, 125, 209, 0.5),
+    16px 16px 0 rgba(46, 125, 209, 0.25);
+}
+
+.phone-notch {
+  position: absolute;
+  top: 12px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 35%;
+  height: 20px;
+  background: var(--ice-blue);
+  border: 2px solid var(--deep-blue);
+  z-index: 2;
+}
+
+.phone-content {
+  position: absolute;
+  inset: 40px 15px 15px;
+  background: var(--ice-blue);
+  border: 2px solid var(--deep-blue);
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+  overflow: hidden;
+}
+
+.phone-bar {
+  height: 12px;
+  background: var(--deep-blue);
+  border: 2px solid var(--deep-blue);
+  animation: slideInLeft 0.6s cubic-bezier(0.34, 1.56, 0.64, 1) backwards;
+}
+
+.phone-card {
+  padding: 1rem;
+  background: white;
+  border: 3px solid var(--deep-blue);
+  box-shadow: 4px 4px 0 rgba(10, 37, 64, 0.1);
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  animation: slideInRight 0.6s cubic-bezier(0.34, 1.56, 0.64, 1) backwards;
+}
+
+.phone-line {
+  height: 8px;
+  background: var(--powder-blue);
+  border: 1px solid var(--deep-blue);
+}
+
+@keyframes slideInLeft {
+  from {
+    transform: translateX(-100%);
+    opacity: 0;
+  }
+  to {
+    transform: translateX(0);
+    opacity: 1;
+  }
+}
+
+@keyframes slideInRight {
+  from {
+    transform: translateX(100%) rotate(5deg);
+    opacity: 0;
+  }
+  to {
+    transform: translateX(0) rotate(0deg);
+    opacity: 1;
+  }
+}
+
+/* Social icons */
+.social-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 3rem;
+  height: 3rem;
+  background: var(--deep-blue);
+  color: var(--ice-blue);
+  border: 3px solid var(--deep-blue);
+  transition: all 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+  transform: rotate(45deg);
+}
+
+.social-icon i {
+  transform: rotate(-45deg);
+}
+
+.social-icon:hover {
+  transform: rotate(225deg) scale(1.1);
+  background: var(--electric-blue);
+  border-color: var(--electric-blue);
+  box-shadow: 4px 4px 0 rgba(10, 37, 64, 0.2);
+}
+
+/* Responsive breakpoints */
+@media (min-width: 475px) {
+  .phone-mockup {
+    max-width: 200px;
+  }
+}
+
+@media (min-width: 640px) {
+  .btn-primary,
+  .btn-secondary {
+    width: auto;
+    flex: 1;
+    height: 3.5rem;
+    gap: 0.75rem;
+    padding: 0 2rem;
+    font-size: 0.95rem;
+    border: 4px solid var(--deep-blue);
+    box-shadow: var(--shadow-hard);
+  }
+  
+  .btn-primary:hover,
+  .btn-secondary:hover {
+    box-shadow: 10px 10px 0 rgba(10, 37, 64, 0.2);
   }
 
-  .bento-card:hover .minimal-phone {
-    transform: rotate(0deg) translateY(-2px);
+  .feature-card-hero {
+    padding: 2rem 1.75rem;
+    border: 5px solid var(--deep-blue);
+    box-shadow: 10px 10px 0 rgba(10, 37, 64, 0.2);
   }
+
+  .feature-card {
+    padding: 2.25rem 2rem;
+  }
+
+  .phone-mockup {
+    max-width: 220px;
+    border: 5px solid var(--deep-blue);
+    box-shadow: 
+      8px 8px 0 rgba(46, 125, 209, 0.4),
+      16px 16px 0 rgba(46, 125, 209, 0.2);
+    transform: rotate(-3deg);
+  }
+  
+  .feature-card-hero:hover .phone-mockup {
+    transform: rotate(2deg) translateY(-8px);
+    box-shadow: 
+      12px 12px 0 rgba(46, 125, 209, 0.5),
+      24px 24px 0 rgba(46, 125, 209, 0.25);
+  }
+}
+
+@media (min-width: 768px) {
+  .feature-card-hero {
+    padding: 2.5rem 2rem;
+  }
+}
+
+@media (min-width: 1024px) {
+  .phone-mockup {
+    max-width: 250px;
+    transform: rotate(-5deg);
+  }
+
+  .feature-card-hero {
+    padding: 3rem 2.5rem;
+    box-shadow: var(--shadow-brutal);
+  }
+
+  .feature-card-hero:hover .phone-mockup {
+    transform: rotate(3deg) translateY(-10px);
+  }
+}
+
+@media (min-width: 1200px) {
+  .feature-card-hero {
+    padding: 3.5rem 3rem;
+  }
+}
+
+
+/* Phone screenshot carousel */
+.phone-screenshot {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  opacity: 0;
+  transition: opacity 1s ease-in-out;
+}
+
+.phone-screenshot.active {
+  opacity: 1;
+  z-index: 1;
 }

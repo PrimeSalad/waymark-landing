@@ -5,18 +5,20 @@
 
   <link rel="icon" type="image/png" href="images/logo.png" />
   <link rel="apple-touch-icon" href="images/logo.png" />
+  
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
 
   <script src="https://cdn.tailwindcss.com"></script>
   <script>
     tailwind.config = {
       theme: {
         extend: {
-          fontFamily: { inter: ['Inter', 'sans-serif'] },
-          boxShadow: {
-            soft: '0 20px 50px rgba(0, 0, 0, 0.35)',
-            glow: '0 0 0 1px rgba(59, 130, 246, 0.06), 0 24px 60px rgba(0, 0, 0, 0.42), 0 0 34px rgba(59, 130, 246, 0.18)',
+          fontFamily: { 
+            syne: ['Syne', 'sans-serif'],
+            mono: ['JetBrains Mono', 'monospace']
           },
-          transitionTimingFunction: { smooth: 'cubic-bezier(0.4, 0, 0.2, 1)' },
           screens: { 'xs': '475px' },
         },
       },
@@ -24,144 +26,166 @@
   </script>
 
   <script src="https://unpkg.com/lucide@latest"></script>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="assets/css/styles.css" />
 </head>
 
-<body class="waymark-body min-h-screen overflow-x-hidden bg-[#0a0a0a] font-inter text-white antialiased">
-  <div class="glow" aria-hidden="true"></div>
+<body class="waymark-body min-h-screen overflow-x-hidden font-syne antialiased">
+  <div class="noise-overlay" aria-hidden="true"></div>
+  <div class="grid-overlay" aria-hidden="true"></div>
 
   <div class="mx-auto w-full max-w-[1200px] px-5 sm:px-8 lg:px-10">
     
-    <nav class="reveal flex items-center justify-between border-b border-[#1f1f1f] py-4 sm:py-6 lg:py-8">
-      <a href="#" class="flex min-w-0 items-center gap-3" aria-label="WayMark home">
-        <img src="images/logo.png" alt="WayMark logo" class="h-9 w-9 shrink-0 object-contain drop-shadow-[0_0_18px_rgba(59,130,246,0.15)] sm:h-11 sm:w-11" />
+    <nav class="reveal flex items-center justify-between border-b-4 border-black py-6 sm:py-8 lg:py-10">
+      <a href="#" class="flex min-w-0 items-center gap-3 group" aria-label="WayMark home">
+        <div class="h-12 w-12 shrink-0 bg-black flex items-center justify-center rotate-45 transition-transform duration-500 group-hover:rotate-[225deg] sm:h-14 sm:w-14">
+          <img src="images/logo.png" alt="WayMark logo" class="h-7 w-7 object-contain -rotate-45 sm:h-8 sm:w-8" />
+        </div>
         <div class="min-w-0">
-          <span class="block truncate text-[0.95rem] font-extrabold leading-none tracking-tight sm:text-[1.1rem]">
+          <span class="block truncate text-[1.1rem] font-extrabold leading-none tracking-tight sm:text-[1.3rem]">
             WAYMARK
           </span>
-          <span class="mt-1 block text-[0.6rem] uppercase tracking-[0.15em] text-[#8b8b8b] sm:text-[0.65rem]">
-            milestone system
+          <span class="mt-1 block font-mono text-[0.65rem] uppercase tracking-[0.2em] opacity-60 sm:text-[0.7rem]">
+            .orbit/v3
           </span>
         </div>
       </a>
 
       <div class="shrink-0">
-        <div class="inline-flex items-center justify-center rounded-full border border-blue-500/20 bg-blue-500/10 px-3 py-1.5 text-center text-[0.6rem] font-bold uppercase tracking-wider text-blue-400 sm:px-4 sm:py-2 sm:text-[0.65rem] sm:tracking-[0.15em]">
-          <span class="hidden xs:inline">v3.0 </span>Early Access
+        <div class="badge-brutalist">
+          <span class="hidden xs:inline">OFFICIAL RELEASE</span>
         </div>
       </div>
     </nav>
 
-    <section class="flex flex-col items-center py-16 text-center sm:py-20 lg:py-28 xl:py-32">
-      <h1 class="reveal mb-6 max-w-[900px] bg-[linear-gradient(180deg,#ffffff_10%,#cbd5e1_56%,#60a5fa_120%)] bg-clip-text text-[clamp(2.2rem,8vw,5.2rem)] font-extrabold leading-[0.95] tracking-[-0.04em] text-transparent" style="transition-delay: 0.08s;">
-        Milestone tracking,<br />perfected.
+    <section class="flex flex-col items-center py-2 text-center sm:py-4 lg:py-6 xl:py-8">
+      <div class="reveal mb-10" style="transition-delay: 0.05s;">
+        <div class="inline-block px-6 py-3 bg-black text-white font-mono text-sm uppercase tracking-widest mb-6 rotate-[-1deg] sm:text-base sm:px-8 sm:py-4">
+          GIA • CEST • SSCP • SETUP
+        </div>
+      </div>
+      
+      <h1 class="reveal hero-title mb-8 max-w-[900px] text-[clamp(2.5rem,9vw,6rem)] font-extrabold leading-[0.9] tracking-[-0.03em]" style="transition-delay: 0.1s;">
+        Milestone<br />tracking,<br /><span class="hero-accent">perfected.</span>
       </h1>
 
-      <p class="reveal mb-10 w-full max-w-[640px] px-2 text-[0.95rem] leading-relaxed text-[#8b8b8b] sm:text-[1.1rem] lg:text-[1.15rem]" style="transition-delay: 0.16s;">
-        A ruthlessly efficient application to monitor progress, manage work, and align your team natively on Android.
+      <p class="reveal mb-12 w-full max-w-[580px] px-2 text-[1.05rem] leading-relaxed opacity-75 sm:text-[1.2rem] lg:text-[1.25rem]" style="transition-delay: 0.18s;">
+        Track GIA, CEST, SSCP, and SETUP project locations across Marinduque. Monitor progress, manage milestones, and coordinate implementation seamlessly.
       </p>
 
-      <div class="reveal flex w-full max-w-[500px] flex-col items-stretch justify-center gap-3.5 sm:flex-row" style="transition-delay: 0.24s;">
-        <a href="https://drive.google.com/file/d/1Gm3Lfaf9d8Dv5HB42SL0L8jr9VZNUM7X/view?usp=sharing" class="inline-flex h-12 w-full items-center justify-center gap-2.5 rounded-xl bg-white px-6 text-[0.95rem] font-bold text-black shadow-lg transition-all duration-300 hover:-translate-y-0.5 sm:h-14 sm:flex-1">
-          <i data-lucide="download" class="h-4 w-4 sm:h-5 sm:w-5"></i>
-          <span>Download APK</span>
+      <div class="reveal flex w-full max-w-[520px] flex-col items-stretch justify-center gap-4 sm:flex-row" style="transition-delay: 0.26s;">
+        <a href="https://drive.google.com/file/d/1Gm3Lfaf9d8Dv5HB42SL0L8jr9VZNUM7X/view?usp=sharing" class="btn-primary group">
+          <i data-lucide="download" class="h-5 w-5 transition-transform group-hover:translate-y-0.5"></i>
+          <span class="text-[1rem]">Download</span>
         </a>
 
-        <a href="#" class="inline-flex h-12 w-full items-center justify-center gap-2.5 rounded-xl border border-[#1f1f1f] bg-white/5 px-6 text-[0.95rem] font-bold text-white transition-all duration-300 hover:-translate-y-0.5 hover:bg-white/10 sm:h-14 sm:flex-1">
-          <i data-lucide="play-circle" class="h-4 w-4 sm:h-5 sm:w-5"></i>
-          <span>Watch Demo</span>
+        <a href="https://www.youtube.com/watch?v=k6GOHz0osOY" target="_blank" rel="noopener noreferrer" class="btn-secondary group">
+          <i data-lucide="play-circle" class="h-5 w-5 transition-transform group-hover:scale-110"></i>
+          <span class="text-[1rem]">Watch Demo</span>
         </a>
       </div>
     </section>
 
-    <section class="grid grid-cols-1 gap-4 sm:gap-5 lg:grid-cols-3">
+    <section class="grid grid-cols-1 gap-5 sm:gap-6 lg:grid-cols-3 mt-16 sm:mt-20 lg:mt-24">
       
-      <div class="bento-card reveal p-6 sm:p-8 lg:col-span-3 lg:p-10" style="transition-delay: 0.08s;">
-        <div class="grid items-center gap-8 lg:grid-cols-[1.2fr_1fr] lg:gap-12">
+      <div class="feature-card-hero reveal lg:col-span-3" style="transition-delay: 0.08s;">
+        <div class="grid items-center gap-10 lg:grid-cols-[1.2fr_1fr] lg:gap-14">
           <div class="text-center lg:text-left">
-            <div class="mb-5 inline-flex h-10 w-10 items-center justify-center rounded-xl bg-blue-500/10 text-blue-500 sm:h-12 sm:w-12 sm:mb-6">
-              <i data-lucide="layers-3" class="h-5 w-5 sm:h-6 sm:w-6"></i>
-            </div>
-            <h2 class="mb-3 text-2xl font-extrabold tracking-tight sm:mb-4 sm:text-3xl lg:text-4xl">
-              Native Android Performance
+            <h2 class="mb-4 text-3xl font-extrabold tracking-tight sm:mb-5 sm:text-4xl lg:text-5xl">
+              Native Android<br />Performance
             </h2>
-            <p class="mx-auto max-w-[500px] text-[0.95rem] leading-relaxed text-[#8b8b8b] sm:text-base lg:mx-0">
-              Built for DOST Marinduque operations, WayMark helps teams manage milestones, oversee progress, and coordinate project implementation with greater clarity.
+            <p class="mx-auto max-w-[520px] text-[1.05rem] leading-relaxed opacity-75 sm:text-[1.1rem] lg:mx-0 lg:text-[1.15rem]">
+              Built for <span class="font-bold text-blue-700">DOST Marinduque</span> operations. Track GIA, CEST, SSCP, and SETUP projects across all municipalities—from Boac to Torrijos, managing milestones and coordinating implementation with complete visibility.
             </p>
           </div>
           <div class="flex items-center justify-center pt-4 lg:pt-0">
-            <div class="minimal-phone scale-95 sm:scale-100 lg:scale-110" aria-hidden="true"></div>
+            <div class="phone-mockup" aria-hidden="true">
+              <div class="phone-notch"></div>
+              <div class="phone-content">
+                <img src="images/phone_1.jpg" alt="WayMark App Screenshot" class="phone-screenshot active" />
+                <img src="images/phone_2.jpg" alt="WayMark App Screenshot" class="phone-screenshot" />
+                <img src="images/phone_3.jpg" alt="WayMark App Screenshot" class="phone-screenshot" />
+                <img src="images/phone_4.jpg" alt="WayMark App Screenshot" class="phone-screenshot" />
+              </div>
+            </div>
           </div>
         </div>
       </div>
 
-      <div class="bento-card reveal p-6 sm:p-8 transition-all hover:border-blue-500/30" style="transition-delay: 0.16s;">
-        <div class="mb-4 text-blue-500"><i data-lucide="activity" class="h-5 w-5 sm:h-6 sm:w-6"></i></div>
-        <h3 class="mb-2 text-[1.1rem] font-bold sm:text-xl">Real-time Sync</h3>
-        <p class="text-[0.9rem] leading-relaxed text-[#8b8b8b] sm:text-[0.95rem]">
-          Updates move fast across your workspace so your team stays aligned without friction.
+      <div class="feature-card reveal" style="transition-delay: 0.16s;">
+        <div class="feature-icon">
+          <i data-lucide="map-pin" class="h-6 w-6"></i>
+        </div>
+        <h3 class="mb-3 text-[1.3rem] font-bold sm:text-[1.4rem]">Location Tracking</h3>
+        <p class="text-[1rem] leading-relaxed opacity-75 sm:text-[1.05rem]">
+          Monitor GIA, CEST, SSCP, and SETUP project sites across all Marinduque municipalities with precise geolocation data.
         </p>
       </div>
 
-      <div class="bento-card reveal p-6 sm:p-8" style="transition-delay: 0.24s;">
-        <div class="mb-4 text-blue-500"><i data-lucide="shield" class="h-5 w-5 sm:h-6 sm:w-6"></i></div>
-        <h3 class="mb-2 text-[1.1rem] font-bold sm:text-xl">Encrypted State</h3>
-        <p class="text-[0.9rem] leading-relaxed text-[#8b8b8b] sm:text-[0.95rem]">
-          Your project milestones and activity stay protected with a secure, military-grade foundation.
+      <div class="feature-card reveal" style="transition-delay: 0.24s;">
+        <div class="feature-icon">
+          <i data-lucide="activity" class="h-6 w-6"></i>
+        </div>
+        <h3 class="mb-3 text-[1.3rem] font-bold sm:text-[1.4rem]">Real-time Updates</h3>
+        <p class="text-[1rem] leading-relaxed opacity-75 sm:text-[1.05rem]">
+          Instant synchronization of project milestones and progress reports across your team, keeping everyone aligned.
         </p>
       </div>
 
-      <div class="bento-card reveal p-6 sm:p-8" style="transition-delay: 0.32s;">
-        <div class="mb-4 text-blue-500"><i data-lucide="zap" class="h-5 w-5 sm:h-6 sm:w-6"></i></div>
-        <h3 class="mb-2 text-[1.1rem] font-bold sm:text-xl">Zero Clutter</h3>
-        <p class="text-[0.9rem] leading-relaxed text-[#8b8b8b] sm:text-[0.95rem]">
-          Every screen is built to stay clean, minimal, and useful, even on smaller mobile displays.
+      <div class="feature-card reveal" style="transition-delay: 0.32s;">
+        <div class="feature-icon">
+          <i data-lucide="shield" class="h-6 w-6"></i>
+        </div>
+        <h3 class="mb-3 text-[1.3rem] font-bold sm:text-[1.4rem]">Secure Data</h3>
+        <p class="text-[1rem] leading-relaxed opacity-75 sm:text-[1.05rem]">
+          All project information, locations, and milestones are protected with military-grade encryption for data integrity.
         </p>
       </div>
 
     </section>
 
-    <footer class="reveal mt-16 border-t border-[#1f1f1f] py-8 sm:mt-20 sm:py-10 lg:mt-28 lg:py-12">
+    <footer class="reveal mt-16 border-t-4 border-black py-10 sm:mt-20 sm:py-12 lg:mt-28 lg:py-14">
       <div class="flex flex-col items-start justify-between gap-8 md:flex-row md:items-center">
-        <div class="flex flex-col gap-4 sm:flex-row sm:items-center">
-          <div class="flex items-center gap-3">
-            <div class="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl border border-white/10 bg-white/5">
-              <img src="images/logo.png" alt="WayMark footer logo" class="h-7 w-7 object-contain" />
-            </div>
+        <div class="flex flex-col gap-5 sm:flex-row sm:items-center">
+          <div class="flex items-center gap-4">
             <div class="min-w-0">
-              <div class="truncate text-[0.95rem] font-bold sm:text-base">Gene Elpie Landoy</div>
-              <p class="text-[0.8rem] text-[#8b8b8b]">Developer</p>
+              <div class="truncate text-[1rem] font-bold sm:text-[1.05rem]">Gene Elpie Landoy</div>
+              <p class="font-mono text-[0.75rem] uppercase tracking-wider opacity-60">Developer</p>
             </div>
           </div>
-          <div class="hidden h-8 w-px bg-white/10 sm:block"></div>
-          <p class="max-w-[320px] text-[0.85rem] leading-relaxed text-[#8b8b8b]">
-           For DOST Marinduque's focused milestone management and a faster Android-native workflow.
+          <p class="max-w-[340px] text-[0.9rem] leading-relaxed opacity-70">
+           Tracking GIA, CEST, SSCP, and SETUP projects across Marinduque municipalities for streamlined DOST operations.
           </p>
         </div>
 
         <div class="flex items-center gap-3">
-          <a href="#" aria-label="GitHub" class="social-link flex h-10 w-10 items-center justify-center rounded-full border border-white/10 bg-white/5 transition-colors hover:bg-white/10">
-            <i data-lucide="github" class="h-4 w-4"></i>
+          <a href="mailto:g.landoyelpie@gmail.com" aria-label="Email" class="social-icon">
+            <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>
           </a>
-          <a href="#" aria-label="Email" class="social-link flex h-10 w-10 items-center justify-center rounded-full border border-white/10 bg-white/5 transition-colors hover:bg-white/10">
-            <i data-lucide="mail" class="h-4 w-4"></i>
+          <a href="https://github.com/PrimeSalad" target="_blank" rel="noopener noreferrer" aria-label="GitHub" class="social-icon">
+            <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.403 5.403 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65-.17.6-.22 1.23-.15 1.85v4"/><path d="M9 18c-4.51 2-5-2-7-2"/></svg>
           </a>
         </div>
       </div>
 
-      <div class="mt-8 flex flex-col gap-2 border-t border-white/5 pt-6 text-center sm:mt-8 sm:flex-row sm:items-center sm:justify-between sm:text-left">
-        <p class="text-[0.65rem] uppercase tracking-[0.2em] text-white/30">
-          © 2026 WayMark DotOrbit. All rights reserved.
-        </p>
-        <p class="text-[0.7rem] text-white/30">
-          Crafted with precision for modern project teams.
+      <div class="mt-10 border-t-2 border-black/10 pt-8 text-center">
+        <p class="font-mono text-[0.7rem] uppercase tracking-[0.25em] opacity-40">
+          © 2026 WayMark.orbit
         </p>
       </div>
     </footer>
   </div>
 
   <script src="assets/js/app.js"></script>
-  <script>lucide.createIcons();</script>
+  <script>
+    // Ensure Lucide icons are created after everything loads
+    if (window.lucide) {
+      lucide.createIcons();
+    }
+    window.addEventListener('load', function() {
+      if (window.lucide) {
+        lucide.createIcons();
+      }
+    });
+  </script>
 </body>
 </html>
